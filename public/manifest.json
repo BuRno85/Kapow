@@ -9,6 +9,16 @@
   "icons": [
     {
       "src": "https://i.pinimg.com/1200x/5f/39/35/5f39358ec59dbc1f0842591f5c382ce1.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://i.pinimg.com/1200x/5f/39/35/5f39358ec59dbc1f0842591f5c382ce1.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://i.pinimg.com/1200x/5f/39/35/5f39358ec59dbc1f0842591f5c382ce1.jpg",
       "sizes": "1024x1024",
       "type": "image/jpeg"
     }

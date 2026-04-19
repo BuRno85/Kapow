@@ -18,6 +18,7 @@ import { Product, CartItem } from './types';
 export default function App() {
   const [activeTab, setActiveTab] = useState<'figures' | 'plushies' | 'games'>('figures');
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [isInstallInfoOpen, setIsInstallInfoOpen] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [cart, setCart] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem('kapow_cart');
@@ -49,8 +50,7 @@ export default function App() {
         setDeferredPrompt(null);
       }
     } else {
-      // Fallback for when current device doesn't support or prompt is not available
-      alert('To get the app on your home screen:\n\nAndroid: Tap "Add to Home Screen" in your browser menu.\nDesktop: Click the install icon in the address bar.');
+      setIsInstallInfoOpen(true);
     }
   };
 
@@ -159,6 +159,62 @@ export default function App() {
           )}
         </AnimatePresence>
       </main>
+
+      {/* Install Instructions Modal */}
+      <AnimatePresence>
+        {isInstallInfoOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-6 bg-black/60 backdrop-blur-sm"
+            onClick={() => setIsInstallInfoOpen(false)}
+          >
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-2xl relative border-4 border-primary"
+              onClick={e => e.stopPropagation()}
+            >
+              <button 
+                onClick={() => setIsInstallInfoOpen(false)}
+                className="absolute top-4 right-4 p-2 bg-surface rounded-full text-secondary"
+              >
+                <Plus className="rotate-45" />
+              </button>
+              
+              <div className="text-center space-y-4">
+                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <Download className="w-8 h-8 text-primary" />
+                </div>
+                <h2 className="font-headline text-3xl font-black uppercase italic tracking-tighter text-primary">Install Kapow!</h2>
+                <p className="font-body text-sm text-secondary font-medium leading-relaxed">
+                  Take the official Merc collection with you! To add this app to your home screen:
+                </p>
+                
+                <div className="space-y-4 pt-4">
+                  <div className="bg-surface p-4 rounded-2xl text-left border-l-4 border-primary">
+                    <p className="font-label font-bold text-[10px] uppercase text-primary mb-1">On Android</p>
+                    <p className="text-xs font-medium">Tap the menu icon (three dots) and select <span className="font-bold whitespace-nowrap">"Add to Home Screen"</span>.</p>
+                  </div>
+                  <div className="bg-surface p-4 rounded-2xl text-left border-l-4 border-black">
+                    <p className="font-label font-bold text-[10px] uppercase text-on-background mb-1">On Desktop</p>
+                    <p className="text-xs font-medium text-secondary">Click the <span className="font-bold whitespace-nowrap underline">Install Icon</span> in your browser's address bar.</p>
+                  </div>
+                </div>
+
+                <button 
+                  onClick={() => setIsInstallInfoOpen(false)}
+                  className="w-full bg-primary text-white py-4 rounded-xl font-headline font-black uppercase italic tracking-widest shadow-lg active:scale-95 transition-all mt-6"
+                >
+                  Got it!
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 w-full z-[100] rounded-t-[32px] border-t-2 border-primary/10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-[0_-8px_30px_rgba(0,0,0,0.12)]">
