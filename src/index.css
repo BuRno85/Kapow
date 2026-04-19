@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Plus+Jakarta+Sans:wght@400;500;700&family=Lexend:wght@400;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ba0015;
+  --color-primary-container: #ff766c;
+  --color-on-primary: #ffefed;
+  --color-surface: #f6f6f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f1f1;
+  --color-surface-container: #e7e8e8;
+  --color-surface-container-high: #e1e3e3;
+  --color-surface-container-highest: #dbdddd;
+  --color-on-surface: #2d2f2f;
+  --color-on-background: #2d2f2f;
+  --color-secondary: #5c5b5b;
+  --color-tertiary-container: #ffd709;
+  --color-on-tertiary-container: #5b4b00;
+  
+  --font-headline: "Epilogue", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Lexend", sans-serif;
+}
+
+.comic-panel-bg {
+  background-image: radial-gradient(circle, #dbdddd 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.halftone-bg {
+  background-image: radial-gradient(circle, #dbdddd 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.comic-slant {
+  transform: skewX(-2deg);
+}
+
+.comic-skew {
+  transform: skewY(-1.5deg);
+}
+
+.comic-skew-reverse {
+  transform: skewY(1.5deg);
+}
