@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Search, 
   ShoppingBag, 
   Flame, 
   Star, 
@@ -9,7 +8,8 @@ import {
   Gamepad2, 
   Rabbit, 
   ChevronLeft,
-  Trash2
+  Trash2,
+  Download
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PRODUCTS } from './products';
@@ -18,6 +18,7 @@ import { Product, CartItem } from './types';
 export default function App() {
   const [activeTab, setActiveTab] = useState<'figures' | 'plushies' | 'games'>('figures');
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [cart, setCart] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem('kapow_cart');
     return saved ? JSON.parse(saved) : [];
@@ -26,6 +27,32 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('kapow_cart', JSON.stringify(cart));
   }, [cart]);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: any) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setDeferredPrompt(null);
+      }
+    } else {
+      // Fallback for when current device doesn't support or prompt is not available
+      alert('To get the app on your home screen:\n\nAndroid: Tap "Add to Home Screen" in your browser menu.\nDesktop: Click the install icon in the address bar.');
+    }
+  };
 
   const addToBag = (product: Product) => {
     setCart(prev => {
@@ -76,8 +103,12 @@ export default function App() {
             </h1>
           </div>
           <div className="flex items-center gap-4">
-            <button className="text-on-background dark:text-gray-400 hover:scale-105 transition-transform">
-              <Search className="w-6 h-6" />
+            <button 
+              onClick={handleInstallApp}
+              className="bg-primary hover:bg-primary-dim text-white font-headline font-bold text-[10px] sm:text-xs px-3 py-1.5 rounded-lg uppercase tracking-tight shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 border border-black/10"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Get App</span>
             </button>
             <button 
               className="text-primary hover:scale-105 hover:rotate-1 transition-transform relative"
